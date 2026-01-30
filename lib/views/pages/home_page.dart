@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:push_notification/views/pages/call_page.dart';
 
-// 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
 
