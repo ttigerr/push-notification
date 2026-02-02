@@ -13,19 +13,22 @@ class FontSpec {
 
   /// สร้าง TextStyle ที่ปรับตัวตามสีพื้นหลัง และใช้ ScreenUtil
   TextStyle adaptive({
+    String? text,
     bool? isTextSoft,
     bool isTextBold = false,
     bool isNumeric = false,
     FontStyle fontStyle = FontStyle.normal,
     double? letterSpacing,
     String? fontFamily,
-    Color? backgroundColor,
-    bool useScreenUtil = true,
+    Color? bgColor,
+    bool useScreenUtil = true, // เพิ่ม flag สำหรับ ScreenUtil
+    Color? textColor,
   }) {
     final soft = isTextSoft ?? softDefault;
-    final color = _resolveColor(backgroundColor, soft);
-    final font = fontFamily ?? _selectFont(isNumeric);
+    final color = textColor ?? _resolveColor(bgColor, soft);
+    final font = fontFamily ?? _selectFont(text, isNumeric);
 
+    // ถ้าใช้ ScreenUtil จะใช้ .sp กับ fontSize
     final fontSize = useScreenUtil ? size.sp : size;
 
     return TextStyle(
@@ -41,16 +44,15 @@ class FontSpec {
 
   /// เลือกสีข้อความตามพื้นหลัง
   Color _resolveColor(Color? backgroundColor, bool soft) {
-    if (backgroundColor == null) {
-      return soft ? Colors.black54 : Colors.black;
-    }
+    if (backgroundColor == null) return soft ? Colors.white70 : Colors.white;
 
     // ใช้ฟังก์ชันใหม่ที่ละเอียดกว่า
     return ColorUtils.getOptimalTextColor(backgroundColor, soft: soft);
   }
 
   /// เลือก font family ตามประเภทข้อความ
-  String _selectFont(bool isNumeric) {
+  String _selectFont(String? text, bool isNumeric) {
+    if (text != null) return FontConstant.primaryFont;
     return isNumeric ? FontConstant.numberFont : FontConstant.primaryFont;
   }
 
