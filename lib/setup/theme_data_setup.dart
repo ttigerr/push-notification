@@ -97,17 +97,6 @@ ThemeData themeDataSetUp() {
       labelSmall: AppFontSpecs.caption.adaptive(fontFamily: FontConstant.primaryFont),
     ),
 
-    // Card Theme
-    cardTheme: CardTheme(color: ColorConstant.primaryColor, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), elevation: 2),
-
-    // Dialog Theme
-    dialogTheme: DialogTheme(
-      backgroundColor: ColorConstant.primaryColor,
-      titleTextStyle: AppFontSpecs.title.adaptive(fontFamily: FontConstant.primaryFont, isTextBold: true),
-      contentTextStyle: AppFontSpecs.body.adaptive(fontFamily: FontConstant.primaryFont),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    ),
-
     // Bottom Navigation Bar Theme
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       selectedItemColor: ColorConstant.backgroundColor,
@@ -122,15 +111,6 @@ ThemeData themeDataSetUp() {
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(color: Colors.black87, borderRadius: BorderRadius.circular(8)),
       textStyle: AppFontSpecs.caption.adaptive(fontFamily: FontConstant.primaryFont),
-    ),
-
-    // Tab Bar Theme
-    tabBarTheme: TabBarTheme(
-      labelColor: ColorConstant.backgroundColor,
-      unselectedLabelColor: ColorConstant.primaryColor.withAlpha(70),
-      indicatorColor: ColorConstant.backgroundColor,
-      labelStyle: AppFontSpecs.body.adaptive(fontFamily: FontConstant.primaryFont),
-      unselectedLabelStyle: AppFontSpecs.body.adaptive(fontFamily: FontConstant.primaryFont),
     ),
 
     // Progress Indicator Theme
