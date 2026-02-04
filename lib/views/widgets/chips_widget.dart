@@ -1,6 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:push_notification/constants/app_font_spec_constant.dart';
+import 'package:push_notification/constants/app_size_constant.dart';
 import 'package:push_notification/constants/color_constant.dart';
 import 'package:push_notification/views/widgets/custom_inkwell_widget.dart';
 
@@ -15,7 +17,6 @@ class ChipsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         children:
             chips.map((chip) {
@@ -38,7 +39,10 @@ class ChipsWidget extends StatelessWidget {
                   onTap: () => onSelected(chipName),
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
-                    decoration: BoxDecoration(color: isSelected ? ColorConstant.primaryColor : Colors.white, borderRadius: BorderRadius.circular(20.0)),
+                    decoration: BoxDecoration(
+                      color: isSelected ? ColorConstant.primaryColor : Colors.white,
+                      borderRadius: BorderRadius.circular(AppSizesConstant.radiusLg.r),
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
