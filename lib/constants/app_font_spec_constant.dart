@@ -1,5 +1,3 @@
-
-
 import 'package:push_notification/constants/font_spec.dart';
 
 /// Typography specifications สำหรับแอป (Material Design 3)
@@ -10,7 +8,7 @@ class AppFontSpecs {
   static const caption = FontSpec(11, 1.4, softDefault: true);
 
   /// ข้อความเสริม, ข้อมูลรอง, ขนาดเล็ก 12 px
-  static const small = FontSpec(12, 1.5);
+  static const small = FontSpec(12, 1.4);
 
   /// เนื้อหาหลัก, ขนาดเล็ก 14 px
   static const body = FontSpec(14, 1.5);

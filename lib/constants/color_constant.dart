@@ -7,4 +7,5 @@ class ColorConstant {
   static const Color dominatColor = Color(0xFFFFFFFF);
   static const Color textColor = Color(0xFF040F25);
   static const Color hangUpButtonColor = Color(0xFFFF0002);
+  static const Color secondaryButtonColor = Color(0xFF5B8EF7);
 }
