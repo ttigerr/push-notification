@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:push_notification/constants/app_font_spec_constant.dart';
 import 'package:push_notification/constants/app_size_constant.dart';
@@ -10,6 +11,7 @@ import 'package:push_notification/constants/chips_menu_constant.dart';
 import 'package:push_notification/constants/color_constant.dart';
 import 'package:push_notification/views/pages/call_page.dart';
 import 'package:push_notification/views/widgets/chips_widget.dart';
+import 'package:push_notification/views/widgets/new_meeting_widget.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 class Homepage extends StatefulWidget {
@@ -26,6 +28,7 @@ class _HomepageState extends State<Homepage> {
   bool validateError = false;
   ClientRoleType? role = ClientRoleType.clientRoleBroadcaster;
   String? selectedChip;
+  final chipData = ChipsMenuConstant().chipsMenu;
 
   @override
   void dispose() {
@@ -34,8 +37,15 @@ class _HomepageState extends State<Homepage> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    if (chipData.isNotEmpty) {
+      selectedChip = chipData.first['name'];
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final chipData = ChipsMenuConstant().chipsMenu;
     return Scaffold(
       backgroundColor: ColorConstant.backgroundColor,
       appBar: AppBar(
@@ -56,51 +66,13 @@ class _HomepageState extends State<Homepage> {
               setState(() {
                 selectedChip = chipName;
               });
-              log('Selected: $chipName');
             },
             selectedChip: selectedChip,
           ),
-          AutoSizeText('Enter Channel Name', style: AppFontSpecs.body.adaptive()),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: AppSizesConstant.cardPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                TextField(
-                  controller: channelController,
-                  decoration: InputDecoration(
-                    errorText: validateError ? 'Channel name is mandatory' : null,
-                    border: OutlineInputBorder(),
-                    hintText: 'Channel name',
-                  ),
-                ),
-                RadioListTile(
-                  title: AutoSizeText('Broadcaster'),
-                  onChanged: (ClientRoleType? value) {
-                    setState(() {
-                      role = value;
-                    });
-                  },
-                  value: ClientRoleType.clientRoleBroadcaster,
-                  groupValue: role,
-                ),
-                RadioListTile(
-                  title: AutoSizeText('Audience'),
-                  onChanged: (ClientRoleType? value) {
-                    setState(() {
-                      role = value;
-                    });
-                  },
-                  value: ClientRoleType.clientRoleAudience,
-                  groupValue: role,
-                ),
-                ElevatedButton(onPressed: onJoin, style: ElevatedButton.styleFrom(minimumSize: Size(double.infinity, 40)), child: AutoSizeText('Join')),
-              ],
-            ),
-          ),
+          SizedBox(height: AppSizesConstant.md.h),
+          NewMeetingWidget(),
         ],
-      ),
+      ).padding(horizontal: AppSizesConstant.cardPadding),
     );
   }
 
