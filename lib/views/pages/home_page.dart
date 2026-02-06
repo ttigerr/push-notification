@@ -11,6 +11,7 @@ import 'package:push_notification/constants/chips_menu_constant.dart';
 import 'package:push_notification/constants/color_constant.dart';
 import 'package:push_notification/views/pages/call_page.dart';
 import 'package:push_notification/views/widgets/chips_widget.dart';
+import 'package:push_notification/views/widgets/join_meeting_widget.dart';
 import 'package:push_notification/views/widgets/new_meeting_widget.dart';
 import 'package:styled_widget/styled_widget.dart';
 
@@ -70,7 +71,7 @@ class _HomepageState extends State<Homepage> {
             selectedChip: selectedChip,
           ),
           SizedBox(height: AppSizesConstant.md.h),
-          NewMeetingWidget(),
+          if (selectedChip == 'New meeting') ...[NewMeetingWidget()] else if (selectedChip == 'Join') ...[JoinMeetingWidget()],
         ],
       ).padding(horizontal: AppSizesConstant.cardPadding),
     );
